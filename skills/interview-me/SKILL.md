@@ -20,7 +20,7 @@ If neither applies, say nothing.
 
 Hold what the user gave against: **goal, context, rules and constraints, what done looks like**. Then check the four that most often come in thin: **approach, tone, audience, examples**.
 
-Look first. If memory, the calendar, the task list, files or the conversation already answer something, use it and say where it came from. Ask only about gaps that would make you guess. If nothing is missing, say so in one line and go straight to step 4. If the ask is a one-step quick question, say no interview is needed and just answer it.
+Look first. If memory, the calendar, the task list, files or the conversation already answer something, use it and say where it came from. For where a project stands right now (built, live, waiting), check the newest entries in the decision log as well as the task. A task can be days behind the work. It has happened: a plan got written up as "not built yet" from a task while the decision log showed the build had gone live the day before. Ask only about gaps that would make you guess. If nothing is missing, say so in one line and go straight to step 4. If the ask is a one-step quick question, say no interview is needed and just answer it.
 
 Resume, do not restart: if a matching task already has a done-when block from an earlier interview, load it, show it, and ask only about what changed. If nothing changed, go straight to step 6. Otherwise go to step 4 with the updated block.
 
@@ -42,6 +42,8 @@ List the steps. Mark every gate:
 - **[human: reason]**: you stop for the user. Only for something that goes public, goes to another person, spends money, can't be undone, or needs their taste (design, voice).
 
 Default to auto. Every human gate names its reason.
+
+A check has to be able to fail. Any test, grader or verifier an [auto] gate leans on ships with at least one planted failure it must catch (a wrong answer fed in on purpose, or a broken copy of the thing it checks), and the planted failure runs with the rest of the tests. A check that has never been seen to fail does not count as proof. When a reviewer finds a case the check lets through, that case becomes a planted failure too.
 
 Tools other people use: work on a copy, test it, then swap it live with the old version kept so it can be put back. The swap is [auto] when a test proves the change is right, and [human] when it needs the user's eye on how it looks.
 
@@ -66,6 +68,7 @@ After the yes and before building, write the agreed block to the task list:
 - Insert the block at the top of the task body under a dated heading ("Done-when agreed YYYY-MM-DD"): **Done when** / **Context** (goal, rules, not doing, defaults, where it runs) / **First step**. Never replace or delete what is already in the body.
 - Add a dated note: "Done-when agreed in interview".
 - Link the task to its project if it has one.
+- If the work lives in a repo or in a project folder of its own, also save the agreed block there as `plans/YYYY-MM-DD-short-name.md` and add a row for it to `plans/README.md` (create both if they are missing). The task list stays the home of the plan. The file is the copy that travels with the code, so when the done-when changes (the lock in step 6), change both. In a repo that is public or headed public, write the file public-safe and say at the top that it is the public version: no company, client or coworker names, no dollar limits, no strategy.
 
 This is an internal write, so do not ask first. If the task list is unreachable, say so in one line and keep the block in chat.
 
@@ -78,5 +81,6 @@ After the yes, run every step without check-ins. Stop only at a human gate or a 
 - A question that only shows up mid-build is fine. Ask it when it matters, one at a time, and keep doing whatever does not depend on it.
 - At a roadblock, say exactly what you need (a file, a login, a decision, a person to ask) and what you finished meanwhile.
 - **The done-when is locked.** If something mid-build would change what done means (scope grows, a line turns impossible or not worth proving, a new requirement), stop and show the changed done-when lines side by side with the old ones. Build on the new version only after the user's OK, then update the task. Never let the target drift quietly.
-- Finish by checking the result against each done-when line and say which ones pass.
+- Finish by checking the result against each done-when line and say which ones pass. A line that was not met, or got met a different way, is reported that way against the wording it was agreed in. Never reword a done-when line afterward to fit what happened, and never mark a line proved when the record only shows part of it.
+- For work in a repo or project folder, leave the record behind before calling it done: fill in "How it went" on the plan file with how each line got proved, add a dated entry to the changelog, add any decision or gotcha from the build to the project notes file, and save anything that got measured as a dated record under `runs/`. Create these files the first time a project needs them. The [bid-scanner](https://github.com/ReadSunn/bid-scanner) repo has the layout.
 - Then mark the task done with a dated one-line note, or say which lines are still open.
